@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jagrati Garg | AI Developer</title>
+<meta name="description" content="Jagrati Garg — AI Developer building autonomous AI agents, LLM systems, RAG pipelines and computer vision at production scale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0b; --bg-2: #111113; --card: #141417; --line: #24242a;
+    --text: #ededef; --muted: #9a9aa3; --accent: #7c6cff; --accent-2: #22d3ee;
+    --chip: #1c1c21; --shadow: 0 10px 30px rgba(0,0,0,.35);
+    --violet: #9d8fff; --cyan: #22d3ee; --pink: #f472b6; --amber: #fbbf24; --green: #34d399;
+  }
+  [data-theme="light"] {
+    --bg: #fafafa; --bg-2: #f3f3f5; --card: #ffffff; --line: #e4e4e9;
+    --text: #111114; --muted: #5d5d66; --accent: #5b4bff; --accent-2: #0891b2;
+    --chip: #f1f1f4; --shadow: 0 10px 30px rgba(20,20,40,.08);
+    --violet: #5b4bff; --cyan: #0e7490; --pink: #be185d; --amber: #b45309; --green: #047857;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { overflow-x: hidden; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; transition: background .3s, color .3s; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 22px; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+
+  /* Nav */
+  nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font-weight: 700; letter-spacing: -.01em; }
+  .brand span { color: var(--accent); }
+  .links { display: flex; gap: 22px; align-items: center; font-size: 14px; color: var(--muted); }
+  .links a:hover { color: var(--text); }
+  .icon-btn { background: var(--chip); border: 1px solid var(--line); color: var(--text); width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; cursor: pointer; }
+  .icon-btn svg { width: 16px; height: 16px; }
+
+  /* Hero */
+  .hero { padding: 84px 22px 56px; position: relative; }
+  .hero::before { content: ""; position: absolute; top: -60px; left: 50%; width: 100vw; transform: translateX(-50%); height: 420px; background: radial-gradient(600px 260px at 20% 10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%), radial-gradient(500px 220px at 85% 30%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 70%); pointer-events: none; z-index: -1; }
+  .avatar { width: 120px; height: 120px; flex: 0 0 120px; border-radius: 50%; overflow: hidden; padding: 3px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: var(--shadow); margin-bottom: 22px; }
+  .avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; border-radius: 50%; }
+  .hero h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.08; letter-spacing: -.03em; margin: 0 0 10px; }
+  .role { font-size: 18px; color: var(--muted); margin: 0 0 6px; }
+  .role b { color: var(--text); font-weight: 600; }
+  .typed { color: var(--accent); font-weight: 600; border-right: 2px solid var(--accent); padding-right: 3px; animation: blink 1s step-end infinite; }
+  @keyframes blink { 50% { border-color: transparent; } }
+  .tagline { max-width: 620px; color: var(--muted); margin: 14px 0 26px; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); background: var(--chip); border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px; margin-bottom: 22px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.18); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 11px; font-weight: 600; font-size: 14px; border: 1px solid var(--line); background: var(--card); transition: transform .15s, border-color .15s; }
+  .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .btn svg { width: 16px; height: 16px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 40px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 24px; letter-spacing: -.02em; }
+  .stat span { font-size: 12.5px; color: var(--muted); }
+
+  /* Sections */
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; }
+  h2 { font-size: 30px; letter-spacing: -.02em; margin: 6px 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+
+  /* Career */
+  .company { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin-bottom: 18px; box-shadow: var(--shadow); }
+  .company-head { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+  .logo { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; background: var(--chip); border: 1px solid var(--line); color: var(--accent); }
+  .company-head h3 { margin: 0; font-size: 18px; }
+  .company-head p { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .position { border-left: 2px solid var(--line); padding-left: 16px; margin-left: 21px; }
+  .pos-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; align-items: baseline; }
+  .pos-top h4 { margin: 0; font-size: 16px; }
+  .tag { font-size: 11.5px; padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); margin-left: 8px; font-weight: 600; vertical-align: middle; }
+  .dates { font-size: 13px; color: var(--muted); }
+  .position ul { margin: 10px 0 12px; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+  .position li { margin-bottom: 6px; }
+  .position li b { color: var(--text); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 8px; background: var(--chip); border: 1px solid var(--line); color: var(--text); }
+
+  /* Skills bubbles */
+  .skills-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 10px; }
+  .badge { font-size: 12px; color: var(--muted); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; }
+  .bubbles { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; padding: 26px 10px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 18px; min-height: 300px; }
+  .bubble { border-radius: 50%; display: grid; place-items: center; text-align: center; font-weight: 600; cursor: pointer; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--accent) 34%, var(--card)), var(--card) 75%); transition: transform .2s, box-shadow .2s; padding: 6px; line-height: 1.15; outline: none; }
+
+  .bubble:hover, .bubble:focus, .bubble.active { transform: scale(1.08); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .evidence { margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; min-height: 92px; }
+  .evidence h4 { margin: 0 0 6px; font-size: 16px; }
+  .evidence p { margin: 0; color: var(--muted); font-size: 14px; }
+  .evidence .ev-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .skill-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
+  .group { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .group h5 { margin: 0 0 10px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+  /* Projects */
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .project { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; transition: transform .2s, border-color .2s; }
+  .project:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .project.featured { grid-column: 1 / -1; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, var(--card)), var(--card) 60%); }
+  .p-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .p-kind { font-size: 12px; color: var(--muted); }
+  .project h3 { margin: 0 0 8px; font-size: 18px; }
+  .project p { color: var(--muted); font-size: 14.5px; margin: 0 0 14px; flex: 1; }
+  .project ul { color: var(--muted); font-size: 14.5px; padding-left: 18px; margin: 0 0 14px; flex: 1; }
+
+  /* Certs + education */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .list-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+  .list-card h3 { margin: 0 0 12px; font-size: 17px; }
+  .cert { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; }
+  .cert:last-child { border-bottom: 0; }
+  .cert span { color: var(--muted); text-align: right; white-space: nowrap; }
+  .edu { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .edu h3 { margin: 0; }
+  .gpa { font-size: 34px; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* Contact / footer */
+  .contact { text-align: center; }
+  .contact h2 { font-size: 36px; }
+  .contact .cta { justify-content: center; margin-top: 22px; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 13.5px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer .f-links { display: flex; gap: 18px; }
+  footer a:hover { color: var(--text); }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .typed, .open, .edges line { animation: none; } }
+
+  @media (max-width: 720px) {
+    .links a.hide-sm { display: none; }
+    .hero { padding-top: 56px; }
+  }
+  /* Section colours */
+  .c-violet { --accent: var(--violet); } .c-cyan { --accent: var(--cyan); } .c-pink { --accent: var(--pink); }
+  .c-amber { --accent: var(--amber); } .c-green { --accent: var(--green); }
+
+  /* Tabs: one section open at a time (all sections show if JavaScript is off) */
+  .js section:not(.open), .js .hero:not(.open) { display: none; }
+  .js section { border-top: 0; }
+  .js section, .js .hero { scroll-margin-top: 140px; }
+  .open { animation: open .35s ease; }
+  @keyframes open { from { opacity: 0; } }
+  .tabs { display: flex; gap: 4px; font-size: 14px; font-weight: 500; }
+  .tabs a { padding: 6px 12px; border-radius: 9px; color: var(--muted); white-space: nowrap; }
+  .tabs a:hover { color: var(--accent); }
+  .tabs a[aria-current] { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Home graph */
+  .graph { position: relative; height: 600px; margin-bottom: 34px; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: linear-gradient(color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px) 0 0 / 30px 30px, linear-gradient(90deg, color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px) 0 0 / 30px 30px; }
+  .graph svg.edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .edges line { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 6 5; opacity: .75; animation: flow 1.2s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -11; } }
+  .node { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); transform: translate(-50%, -50%); display: grid; place-items: center; text-align: center; padding: 11px 18px; border-radius: 14px; font-weight: 600; font-size: 14.5px; line-height: 1.25; white-space: nowrap; user-select: none; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 15%, var(--card)); box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 20%, transparent); transition: box-shadow .2s, border-color .2s; }
+  .node:hover { border-color: var(--accent); box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .node.leaf { font-size: 13px; padding: 8px 13px; border-radius: 999px; color: var(--text); background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
+  .graph .avatar { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); transform: translate(-50%, -50%); width: 160px; height: 160px; margin: 0; }
+  .graph .avatar img { pointer-events: none; }
+  .hint { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; text-align: center; font-size: 12px; color: var(--muted); pointer-events: none; }
+
+  /* Skill tree inside each company */
+  .tree-title { margin: 22px 0 4px; font-size: 15px; }
+  .tree-sub { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+  .tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+  .position .tree, .position .tree ul { margin: 0; padding: 0; }
+  .position .tree li { margin: 0; }
+  .tree > li { position: relative; padding: 0 0 16px 24px; }
+  .tree > li::before { content: ""; position: absolute; left: 6px; top: 12px; bottom: -12px; width: 2px; background: var(--line); }
+  .tree > li:last-child::before { display: none; }
+  .tree > li::after { content: ""; position: absolute; left: 0; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .tree-group { font-weight: 700; font-size: 14px; color: var(--accent); }
+  .tree ul li { position: relative; padding: 8px 0 0 24px; }
+  .tree ul li::before { content: ""; position: absolute; left: 4px; top: 0; bottom: 0; border-left: 2px dashed color-mix(in srgb, var(--accent) 50%, transparent); }
+  .tree ul li:last-child::before { bottom: auto; height: 27px; }
+  .tree ul li::after { content: ""; position: absolute; left: 4px; top: 27px; width: 20px; border-top: 2px dashed color-mix(in srgb, var(--accent) 50%, transparent); }
+  .tree details { border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line)); background: color-mix(in srgb, var(--accent) 9%, var(--card)); border-radius: 11px; }
+  .tree details[open], .tree details:hover { border-color: var(--accent); }
+  .tree summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 10px; padding: 8px 14px; color: var(--text); font-weight: 600; font-size: 14px; border-radius: 11px; }
+  .tree summary::-webkit-details-marker { display: none; }
+  .tree summary::after { content: "+"; color: var(--accent); font-weight: 700; }
+  .tree details[open] summary::after { content: "\2013"; }
+  .tree summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tree details p { margin: 0; padding: 0 14px 11px; color: var(--muted); font-size: 14px; }
+
+  /* Back to home */
+  .home-btn { display: flex; width: fit-content; align-items: center; gap: 8px; margin: 0 0 26px; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--line)); background: color-mix(in srgb, var(--accent) 12%, var(--card)); transition: background .15s, border-color .15s; }
+  .home-btn:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 24%, var(--card)); }
+  .home-btn svg { width: 16px; height: 16px; }
+  .home-btn.end { margin: 32px auto 0; }
+  .js section { padding-top: 32px; }
+
+  /* Skill filters */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .filters button { font: inherit; font-size: 13.5px; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer; color: var(--muted); background: var(--card); border: 1px solid var(--line); }
+  .filters button:hover { border-color: var(--accent); }
+  .filters button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--card)); }
+  .bubble[hidden] { display: none; }
+
+  /* Vertical layout */
+  .stats, .metrics, .projects, .two, .skill-groups { grid-template-columns: 1fr; }
+  .stats { gap: 10px; }
+  .stat { display: flex; align-items: center; gap: 16px; padding: 11px 16px; border-left: 3px solid var(--accent); }
+  .stat b { min-width: 86px; }
+  .stat span { font-size: 14px; }
+  .js .hero { padding-top: 28px; }
+  .company { scroll-margin-top: 84px; }
+
+  /* Highlights */
+  .stat b, h2 { color: var(--accent); }
+  .position li b, .project li b { color: var(--accent); }
+  .position li::marker, .project li::marker { color: var(--accent); }
+  .position { border-left-color: var(--accent); }
+  .metrics { display: grid; gap: 8px; margin: 16px 0 4px; }
+  .metrics .stat { background: color-mix(in srgb, var(--accent) 10%, var(--card)); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+  .group h5, .list-card h3, .evidence h4 { color: var(--accent); }
+  .group .chip, .position .chip, .project .chip, .evidence .chip { background: color-mix(in srgb, var(--accent) 11%, var(--card)); border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); }
+
+  @media (max-width: 720px) {
+    nav .wrap { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 8px; gap: 8px; }
+    .tabs { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+    .js .hero { padding-top: 16px; }
+    .company { padding: 18px 14px; scroll-margin-top: 110px; }
+    .position { margin-left: 4px; }
+    .graph { height: 580px; }
+    .node, .graph .avatar { left: calc(var(--mx) * 1%); top: calc(var(--my) * 1%); }
+    .node { font-size: 13px; padding: 9px 11px; }
+    .node.leaf { font-size: 12px; padding: 7px 10px; }
+    .graph .avatar { width: 108px; height: 108px; }
+  }
+</style>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand">Jagrati<span>.</span></a>
+    <div class="tabs">
+      <a href="#career" class="c-violet">Career</a>
+      <a href="#skills" class="c-cyan">Skills</a>
+      <a href="#projects" class="c-pink">Projects</a>
+      <a href="#certifications" class="c-amber">Certifications</a>
+      <a href="#contact" class="c-green">Contact</a>
+    </div>
+    <div class="links">
+      <a class="icon-btn" href="https://github.com/Jagrati0308" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle light and dark theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <div class="graph" id="graph">
+    <svg class="edges" aria-hidden="true"></svg>
+    <div class="avatar" data-id="me" style="--x:50;--y:46;--mx:50;--my:46"><img src="user.png" alt="Jagrati Garg"></div>
+    <a class="node c-green" data-id="resume" data-from="me" href="resume.pdf" target="_blank" rel="noopener" draggable="false" style="--x:50;--y:9;--mx:50;--my:8">Resume</a>
+    <a class="node c-amber" data-id="certs" data-from="me" href="#certifications" draggable="false" style="--x:25;--y:17;--mx:20;--my:19">Certifications</a>
+    <a class="node c-violet" data-id="career" data-from="me" href="#career" draggable="false" style="--x:74;--y:28;--mx:78;--my:25">Career</a>
+    <a class="node leaf c-violet" data-id="iz" data-from="career" href="#izoologic" draggable="false" style="--x:89;--y:12;--mx:82;--my:9">iZOOlogic</a>
+    <a class="node leaf c-violet" data-id="cel" data-from="career" href="#celebal" draggable="false" style="--x:90;--y:45;--mx:86;--my:41">Celebal</a>
+    <a class="node c-pink" data-id="projects" data-from="me" href="#projects" draggable="false" style="--x:73;--y:70;--mx:76;--my:66">Projects</a>
+    <a class="node leaf c-pink" data-id="prepai" data-from="projects" href="https://github.com/Jagrati0308/prepai" target="_blank" rel="noopener" draggable="false" style="--x:89;--y:84;--mx:82;--my:83">PrepAI</a>
+    <a class="node c-cyan" data-id="skills" data-from="me" href="#skills" draggable="false" style="--x:32;--y:82;--mx:26;--my:78">Skills</a>
+    <a class="node c-green" data-id="contact" data-from="me" href="#contact" draggable="false" style="--x:23;--y:48;--mx:15;--my:47">Contact</a>
+    <a class="node leaf c-green" data-id="gh" data-from="contact" href="https://github.com/Jagrati0308" target="_blank" rel="noopener" draggable="false" style="--x:9;--y:33;--mx:13;--my:33">GitHub</a>
+    <a class="node leaf c-green" data-id="li" data-from="contact" href="https://www.linkedin.com/in/jagrati-garg-2338ba213" target="_blank" rel="noopener" draggable="false" style="--x:10;--y:65;--mx:15;--my:61">LinkedIn</a>
+    <p class="hint">Click a node to open it</p>
+  </div>
+  <div class="status"><span class="dot"></span>Open to AI/ML opportunities</div>
+  <h1>Jagrati Garg</h1>
+  <p class="role"><b>AI Developer</b> · building <span class="typed" id="typed">autonomous AI agents</span></p>
+  <p class="tagline">I design and deploy production-grade AI systems: autonomous agents, LLM serving, RAG pipelines and computer vision, running at scale on Kubernetes. 2+ years turning research into systems that work with zero human review.</p>
+  <div class="cta">
+    <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Resume
+    </a>
+    <a class="btn" href="https://github.com/Jagrati0308" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub
+    </a>
+    <a class="btn" href="https://www.linkedin.com/in/jagrati-garg-2338ba213" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 2.9V21H9z"/></svg>LinkedIn
+    </a>
+    <a class="btn" href="mailto:jagratigarg0308@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email
+    </a>
+  </div>
+  <div class="stats">
+    <div class="stat c-violet"><b>2+ yrs</b><span>AI/ML engineering</span></div>
+    <div class="stat c-cyan"><b>~60%</b><span>Inference latency cut</span></div>
+    <div class="stat c-pink"><b>85%+</b><span>GPU utilisation</span></div>
+    <div class="stat c-amber"><b>9.94</b><span>B.Tech CGPA / 10</span></div>
+  </div>
+</header>
+
+<section id="career" class="c-violet">
+  <div class="wrap">
+    <a class="home-btn" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Back to home</a>
+    <div class="eyebrow reveal">01 · Career</div>
+    <h2 class="reveal">Where I've worked</h2>
+    <p class="sub reveal">Production AI for brand protection and threat intelligence, and earlier, applied data science.</p>
+
+    <div class="company reveal" id="izoologic">
+      <div class="company-head">
+        <div class="logo">iZ</div>
+        <div><h3>iZOOlogic</h3><p>Jaipur, India · 1 role</p></div>
+      </div>
+      <div class="position">
+        <div class="pos-top"><h4>AI Developer <span class="tag">Full Time</span></h4><span class="dates">Nov 2024 – Present</span></div>
+        <div class="metrics">
+          <div class="stat c-cyan"><b>~60%</b><span>Inference latency cut</span></div>
+          <div class="stat c-pink"><b>85%+</b><span>GPU utilisation</span></div>
+          <div class="stat c-amber"><b>8+</b><span>Threat categories detected</span></div>
+          <div class="stat c-green"><b>100%</b><span>Manual filing removed</span></div>
+        </div>
+        <ul>
+          <li>Architected an <b>autonomous AI agent</b> for URL threat classification on <b>Qwen3-8B MoE</b> with thinking-mode reasoning, detecting <b>8+ threat categories</b> with zero human review.</li>
+          <li>Optimized LLM inference with an async <b>RabbitMQ + Redis</b> stack: <b>~60%</b> lower latency at <b>85%+ GPU utilisation</b> on SGLang/vLLM and Kubernetes.</li>
+          <li>Built a two-stage logo-detection system with <b>CLIP, Detectron2 and YOLOv8</b>, monitoring thousands of web assets daily.</li>
+          <li>Automated takedown filings on Scribd, Facebook, Instagram and Google Safe Browsing with <b>Playwright</b>, removing <b>100%</b> of manual effort.</li>
+          <li>Built a <b>CVE analyser</b> on Qwen2.5-Instruct that turns long advisories into structured JSON with versions, stack and CVSS severity.</li>
+          <li>Developed <b>RAG pipelines</b> with LangChain, FAISS and ChromaDB, served through REST APIs.</li>
+        </ul>
+        <h5 class="tree-title">Skills I used at iZOOlogic</h5>
+        <p class="tree-sub">Click a skill to see what I used it for.</p>
+        <ul class="tree">
+          <li class="c-violet"><span class="tree-group">LLMs & agents</span>
+            <ul>
+              <li><details open><summary>Qwen3-8B MoE</summary><p>Runs the autonomous agent that classifies URLs into 8+ threat categories with zero human review.</p></details></li>
+              <li><details><summary>Qwen2.5-Instruct</summary><p>Turns long CVE advisories into structured JSON with versions, stack and CVSS severity.</p></details></li>
+            </ul>
+          </li>
+          <li class="c-pink"><span class="tree-group">RAG</span>
+            <ul>
+              <li><details><summary>LangChain</summary><p>Builds the RAG pipelines, served through REST APIs.</p></details></li>
+              <li><details><summary>FAISS & ChromaDB</summary><p>Vector search behind the RAG pipelines.</p></details></li>
+            </ul>
+          </li>
+          <li class="c-amber"><span class="tree-group">Serving & infrastructure</span>
+            <ul>
+              <li><details><summary>vLLM & SGLang</summary><p>Serve the LLMs at 85%+ GPU utilisation.</p></details></li>
+              <li><details><summary>RabbitMQ & Redis</summary><p>Async inference stack that cut latency by ~60%.</p></details></li>
+              <li><details><summary>Kubernetes</summary><p>Runs the production services with auto-retries and horizontal scaling.</p></details></li>
+            </ul>
+          </li>
+          <li class="c-green"><span class="tree-group">Computer vision</span>
+            <ul>
+              <li><details><summary>CLIP</summary><p>Matches logos by embedding in the two-stage logo-detection system.</p></details></li>
+              <li><details><summary>Detectron2</summary><p>Finds the regions that may contain a brand logo.</p></details></li>
+              <li><details><summary>YOLOv8</summary><p>Detection stage of logo monitoring across thousands of web assets daily.</p></details></li>
+            </ul>
+          </li>
+          <li class="c-cyan"><span class="tree-group">Automation</span>
+            <ul>
+              <li><details><summary>Playwright</summary><p>Files takedowns on Scribd, Facebook, Instagram and Google Safe Browsing, with no manual filing.</p></details></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="company reveal" id="celebal">
+      <div class="company-head">
+        <div class="logo">C</div>
+        <div><h3>Celebal Technologies</h3><p>Jaipur, India · 1 role</p></div>
+      </div>
+      <div class="position">
+        <div class="pos-top"><h4>Data Science Intern <span class="tag">Internship</span></h4><span class="dates">May 2023 – Jul 2023</span></div>
+        <ul>
+          <li>Fine-tuned pre-trained language models, achieving a <b>30%+ improvement</b> in domain-specific task accuracy.</li>
+          <li>Authored research summaries on <b>5+ emerging generative AI technologies</b>; contributed to open-source ML projects and led knowledge-sharing sessions.</li>
+          <li>Delivered work in <b>Agile/Scrum</b> sprints, from planning to iterative development and demos.</li>
+        </ul>
+        <h5 class="tree-title">Skills I used at Celebal</h5>
+        <p class="tree-sub">Click a skill to see what I used it for.</p>
+        <ul class="tree">
+          <li class="c-violet"><span class="tree-group">Generative AI</span>
+            <ul>
+              <li><details open><summary>Fine-tuning</summary><p>Fine-tuned pre-trained language models for a 30%+ improvement in domain-specific accuracy.</p></details></li>
+              <li><details><summary>Generative AI research</summary><p>Wrote research summaries on 5+ emerging generative AI technologies.</p></details></li>
+            </ul>
+          </li>
+          <li class="c-cyan"><span class="tree-group">Data science</span>
+            <ul>
+              <li><details><summary>Python</summary><p>Main language for the data science work and open-source ML contributions.</p></details></li>
+              <li><details><summary>Pandas & Scikit-learn</summary><p>Data handling and classic machine learning.</p></details></li>
+            </ul>
+          </li>
+          <li class="c-amber"><span class="tree-group">Ways of working</span>
+            <ul>
+              <li><details><summary>Agile / Scrum</summary><p>Delivered in sprints, from planning to iterative development and demos.</p></details></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <a class="home-btn end" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Back to home</a>
+  </div>
+</section>
+
+<section id="skills" class="c-cyan">
+  <div class="wrap">
+    <a class="home-btn" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Back to home</a>
+    <div class="skills-head">
+      <div>
+        <div class="eyebrow reveal">02 · Skills</div>
+        <h2 class="reveal">What I work with</h2>
+      </div>
+      <span class="badge reveal">Evidence based · bubble size = depth of use</span>
+    </div>
+    <p class="sub reveal">Pick a company to see the skills I used there, then tap a bubble for details.</p>
+    <div class="filters reveal" id="filters" role="group" aria-label="Filter skills by where I used them">
+      <button type="button" data-f="" aria-pressed="true">All</button>
+      <button type="button" data-f="iZOOlogic" aria-pressed="false">iZOOlogic</button>
+      <button type="button" data-f="Celebal" aria-pressed="false">Celebal</button>
+      <button type="button" data-f="PrepAI" aria-pressed="false">PrepAI</button>
+    </div>
+    <div class="bubbles reveal" id="bubbles" role="list"></div>
+    <div class="evidence reveal" id="evidence" aria-live="polite">
+      <h4>Pick a skill</h4>
+      <p>Each bubble links back to real work in my experience and projects.</p>
+    </div>
+
+    <div class="skill-groups">
+      <div class="group reveal c-violet"><h5>LLMs & Generative AI</h5><div class="chips"><span class="chip">Qwen3-8B MoE</span><span class="chip">Qwen2.5-Instruct</span><span class="chip">Gemma 2/3</span><span class="chip">Mistral 7B</span><span class="chip">LLaMA 3</span><span class="chip">Gemini API</span><span class="chip">NVIDIA NIM API</span><span class="chip">Prompt Engineering</span><span class="chip">Fine-tuning</span></div></div>
+      <div class="group reveal c-pink"><h5>RAG & Agentic AI</h5><div class="chips"><span class="chip">LangChain</span><span class="chip">RAG</span><span class="chip">FAISS</span><span class="chip">ChromaDB</span><span class="chip">Vector Embeddings</span><span class="chip">Semantic Search</span><span class="chip">Autonomous AI Agents</span></div></div>
+      <div class="group reveal c-amber"><h5>Serving, MLOps & Infra</h5><div class="chips"><span class="chip">vLLM</span><span class="chip">SGLang</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">RabbitMQ</span><span class="chip">Redis</span><span class="chip">FastAPI</span><span class="chip">REST APIs</span><span class="chip">Postman</span></div></div>
+      <div class="group reveal c-green"><h5>ML, Vision & Automation</h5><div class="chips"><span class="chip">PyTorch</span><span class="chip">Scikit-learn</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">CLIP</span><span class="chip">Detectron2</span><span class="chip">YOLOv8</span><span class="chip">Playwright</span><span class="chip">SeleniumBase</span></div></div>
+    </div>
+    <a class="home-btn end" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Back to home</a>
+  </div>
+</section>
+
+<section id="projects" class="c-pink">
+  <div class="wrap">
+    <a class="home-btn" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Back to home</a>
+    <div class="eyebrow reveal">03 · Projects</div>
+    <h2 class="reveal">Things I've built</h2>
+    <p class="sub reveal">From a personal AI-first learning tool to production security systems.</p>
+    <div class="projects">
+      <article class="project featured reveal">
+        <div class="p-top"><span class="eyebrow">Featured · Personal project</span><a class="btn" href="https://github.com/Jagrati0308/prepai" target="_blank" rel="noopener" style="padding:7px 13px; font-size:13px;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View code</a></div>
+        <h3>PrepAI: AI-Powered Interview Preparation & Learning Platform</h3>
+        <ul>
+          <li>AI-first platform on the <b>NVIDIA NIM API</b> that generates role-specific interview questions from a job description and resume, across DSA, system design, ML/AI and HR rounds.</li>
+          <li>AI mock interviews that score answers on correctness, clarity and depth, with <b>RAG (LangChain + FAISS)</b> over study material for grounded feedback and personalised learning paths.</li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">NVIDIA NIM</span><span class="chip">LangChain</span><span class="chip">FAISS</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">Docker</span></div>
+      </article>
+      <article class="project reveal">
+        <div class="p-top"><span class="p-kind mono">2024 – Present</span></div>
+        <h3>AI-Powered URL Threat Intelligence Engine</h3>
+        <p>Classifies URLs into 8+ threat types with a multi-modal LLM and auto-writes brand-threat reports on attack vector, targeting method and risk severity, unmanned from ingestion to delivery.</p>
+        <div class="chips"><span class="chip">Qwen3-8B MoE</span><span class="chip">vLLM</span><span class="chip">SGLang</span><span class="chip">RabbitMQ</span><span class="chip">Kubernetes</span></div>
+      </article>
+      <article class="project reveal">
+        <div class="p-top"><span class="p-kind mono">2024 – Present</span></div>
+        <h3>Automated Brand Protection & Abuse Reporting</h3>
+        <p>Scrapes web host and registrar data and auto-files abuse takedowns on 4 major platforms, removing manual filing entirely during high-volume scanning campaigns.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Playwright</span><span class="chip">SeleniumBase</span><span class="chip">Kubernetes</span></div>
+      </article>
+      <article class="project reveal">
+        <div class="p-top"><span class="p-kind mono">2024</span></div>
+        <h3>CVE Intelligence Analyser</h3>
+        <p>Parses long-form CVE advisories with a high-reasoning LLM into structured JSON (affected versions, impacted technology, CVSS severity), cutting analyst triage time.</p>
+        <div class="chips"><span class="chip">Qwen2.5-Instruct</span><span class="chip">Python</span><span class="chip">REST API</span></div>
+      </article>
+      <article class="project reveal">
+        <div class="p-top"><span class="p-kind mono">2024 – Present</span></div>
+        <h3>Logo Detection for Brand Monitoring</h3>
+        <p>Two-stage detector combining CLIP with Detectron2 and YOLOv8 that spots brand logos across thousands of web assets every day.</p>
+        <div class="chips"><span class="chip">CLIP</span><span class="chip">Detectron2</span><span class="chip">YOLOv8</span><span class="chip">PyTorch</span></div>
+      </article>
+    </div>
+    <a class="home-btn end" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Back to home</a>
+  </div>
+</section>
+
+<section id="certifications" class="c-amber">
+  <div class="wrap">
+    <a class="home-btn" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Back to home</a>
+    <div class="eyebrow reveal">04 · Credentials</div>
+    <h2 class="reveal">Certifications, education & achievements</h2>
+    <p class="sub reveal">Continuous learning alongside production work.</p>
+    <div class="two">
+      <div class="list-card reveal">
+        <h3>Certifications</h3>
+        <div class="cert">Deep Learning Specialization<span>DeepLearning.AI</span></div>
+        <div class="cert">Prompt Engineering<span>LinkedIn Learning</span></div>
+        <div class="cert">Postman API Fundamentals<span>Postman</span></div>
+        <div class="cert">Machine Learning Professional<span>Forsk Technologies</span></div>
+        <div class="cert">Machine Learning<span>Kaggle</span></div>
+        <div class="cert">Python & C++<span>IIT Bombay</span></div>
+        <div class="cert">Technical Support Fundamentals<span>Google</span></div>
+      </div>
+      <div style="display:grid; gap:16px;">
+        <div class="list-card reveal">
+          <div class="edu">
+            <div>
+              <h3>B.Tech, Computer Science (AI)</h3>
+              <p style="margin:4px 0 0; color:var(--muted); font-size:14.5px;">Anand International College of Engineering, Jaipur<br>2020 – 2024</p>
+            </div>
+            <div style="text-align:right"><div class="gpa">9.94</div><div style="color:var(--muted); font-size:12.5px;">CGPA / 10</div></div>
+          </div>
+        </div>
+        <div class="list-card reveal">
+          <h3>Achievements</h3>
+          <div class="cert">CGPA of 9.94 / 10 in B.Tech (AI)<span>2024</span></div>
+          <div class="cert">2-star rating on CodeChef<span>Competitive</span></div>
+          <div class="cert">Fully unmanned AI threat pipeline<span>iZOOlogic</span></div>
+        </div>
+      </div>
+    </div>
+    <a class="home-btn end" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Back to home</a>
+  </div>
+</section>
+
+<section id="contact" class="contact c-green">
+  <div class="wrap">
+    <a class="home-btn" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Back to home</a>
+    <div class="eyebrow reveal">05 · Contact</div>
+    <h2 class="reveal">Let's build something intelligent</h2>
+    <p class="sub reveal" style="max-width:540px; margin:0 auto;">Open to AI/ML engineering roles working on agents, LLM systems and applied ML. Based in Jaipur, India.</p>
+    <div class="cta reveal">
+      <a class="btn primary" href="mailto:jagratigarg0308@gmail.com">jagratigarg0308@gmail.com</a>
+      <a class="btn" href="tel:+917297962655">+91-7297962655</a>
+      <a class="btn" href="https://www.linkedin.com/in/jagrati-garg-2338ba213" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Jagrati0308" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <a class="home-btn end" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Back to home</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Jagrati Garg</span>
+    <div class="f-links">
+      <a href="https://github.com/Jagrati0308" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/jagrati-garg-2338ba213" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="mailto:jagratigarg0308@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Theme toggle (remembers choice)
+  const root = document.documentElement;
+  const saved = localStorage.getItem("theme");
+  if (saved) root.dataset.theme = saved;
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    localStorage.setItem("theme", root.dataset.theme);
+  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Typing rotation
+  const words = ["autonomous AI agents", "LLM inference systems", "RAG pipelines", "computer vision models", "AI-first learning tools"];
+  const el = document.getElementById("typed");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce) {
+    let w = 0, i = words[0].length, del = true;
+    setTimeout(function tick() {
+      const word = words[w];
+      i += del ? -1 : 1;
+      el.textContent = word.slice(0, i);
+      let delay = del ? 35 : 70;
+      if (!del && i === word.length) { del = true; delay = 1800; }
+      else if (del && i === 0) { del = false; w = (w + 1) % words.length; delay = 300; }
+      setTimeout(tick, delay);
+    }, 2200);
+  }
+
+  // Evidence-based skill bubbles (size = depth of use, from resume)
+  const skills = [
+    { n: "Python", s: 5, where: ["iZOOlogic", "Celebal", "All projects"], note: "Primary language across every role and project." },
+    { n: "LLMs", s: 5, where: ["iZOOlogic", "Celebal", "PrepAI", "CVE Analyser"], note: "Qwen3, Qwen2.5, Gemma, Mistral, LLaMA: serving, reasoning and fine-tuning." },
+    { n: "Kubernetes", s: 4, where: ["iZOOlogic", "Threat Engine", "Brand Protection"], note: "Orchestrates all production services with auto-retries and horizontal scaling." },
+    { n: "vLLM / SGLang", s: 4, where: ["iZOOlogic", "Threat Engine"], note: "Model serving at 85%+ GPU utilisation." },
+    { n: "RAG", s: 4, where: ["iZOOlogic", "PrepAI"], note: "LangChain pipelines over FAISS and ChromaDB." },
+    { n: "AI Agents", s: 4, where: ["iZOOlogic", "Threat Engine"], note: "Autonomous threat classification with zero human review." },
+    { n: "LangChain", s: 3, where: ["iZOOlogic", "PrepAI"], note: "RAG orchestration and retrieval." },
+    { n: "RabbitMQ", s: 3, where: ["iZOOlogic", "Threat Engine"], note: "Async inference queue that cut latency ~60%." },
+    { n: "Redis", s: 3, where: ["iZOOlogic"], note: "Caching and state for the async inference stack." },
+    { n: "Playwright", s: 3, where: ["iZOOlogic", "Brand Protection"], note: "Automated takedown filing on 4 platforms." },
+    { n: "Prompt Eng.", s: 3, where: ["iZOOlogic", "PrepAI", "Certified"], note: "Thinking-mode prompts and structured JSON output." },
+    { n: "Fine-tuning", s: 3, where: ["Celebal"], note: "30%+ accuracy gain on domain-specific tasks." },
+    { n: "YOLOv8", s: 3, cv: true, where: ["iZOOlogic", "Logo Detection"], note: "Detection stage of the logo-monitoring system." },
+    { n: "Detectron2", s: 2, cv: true, where: ["iZOOlogic", "Logo Detection"], note: "Region detection for brand logos." },
+    { n: "CLIP", s: 2, cv: true, where: ["iZOOlogic", "Logo Detection"], note: "Embedding-based logo matching." },
+    { n: "Docker", s: 2, where: ["iZOOlogic", "PrepAI"], note: "Containerised services and deployments." },
+    { n: "FAISS", s: 2, where: ["iZOOlogic", "PrepAI"], note: "Vector search for RAG." },
+    { n: "PyTorch", s: 2, where: ["iZOOlogic", "Certified"], note: "Deep learning models and vision pipelines." },
+    { n: "Scikit-learn", s: 2, where: ["Celebal", "Certified"], note: "Classic ML with Pandas and NumPy." },
+    { n: "NVIDIA NIM", s: 2, where: ["PrepAI"], note: "LLM inference for PrepAI." }
+  ];
+  const sizes = { 5: 118, 4: 98, 3: 82, 2: 76 };
+  const box = document.getElementById("bubbles");
+  const ev = document.getElementById("evidence");
+  let active = null;
+  function show(sk, b) {
+    if (active) active.classList.remove("active");
+    active = b; b.classList.add("active");
+    ev.innerHTML = `<h4>${sk.n}</h4><p>${sk.note}</p><div class="ev-row">${sk.where.map(w => `<span class="chip">${w}</span>`).join("")}</div>`;
+  }
+  skills.forEach(sk => {
+    const b = document.createElement("div");
+    b.className = "bubble " + (sk.cv ? "cv c-green" : { 5: "c-violet", 4: "c-cyan", 3: "c-pink", 2: "c-amber" }[sk.s]);
+    b.setAttribute("role", "listitem");
+    b.tabIndex = 0;
+    const d = sizes[sk.s];
+    b.style.width = b.style.height = d + "px";
+    b.style.fontSize = (d > 100 ? 15 : d > 80 ? 13 : 11) + "px";
+    b.textContent = sk.n;
+    ["mouseenter", "focus", "click"].forEach(e => b.addEventListener(e, () => show(sk, b)));
+    sk.el = b;
+    box.appendChild(b);
+  });
+  const filterBtns = document.querySelectorAll("#filters button");
+  filterBtns.forEach(btn => btn.addEventListener("click", () => {
+    const f = btn.dataset.f;
+    filterBtns.forEach(x => x.setAttribute("aria-pressed", x === btn));
+    const used = skills.filter(sk => {
+      const on = !f || sk.where.includes(f) || (f === "PrepAI" && sk.where.includes("All projects"));
+      sk.el.hidden = !on;
+      return on;
+    });
+    show(used[0], used[0].el);
+  }));
+
+  // Home graph: dashed links between nodes; nodes can be dragged with a mouse
+  const graph = document.getElementById("graph");
+  const edges = graph.querySelector(".edges");
+  const nodes = [...graph.querySelectorAll(".node")];
+  const small = matchMedia("(max-width: 720px)");
+  function drawEdges() {
+    edges.innerHTML = nodes.map(n => {
+      const from = graph.querySelector(`[data-id="${n.dataset.from}"]`);
+      const color = [...n.classList].find(c => c.startsWith("c-"));
+      return `<line class="${color}" x1="${from.offsetLeft}" y1="${from.offsetTop}" x2="${n.offsetLeft}" y2="${n.offsetTop}"/>`;
+    }).join("");
+  }
+  new ResizeObserver(drawEdges).observe(graph);
+  nodes.forEach(n => {
+    let start = null, moved = false;
+    n.addEventListener("pointerdown", e => {
+      moved = false;
+      if (e.pointerType === "mouse" && e.button === 0) start = { x: e.clientX, y: e.clientY, l: n.offsetLeft, t: n.offsetTop };
+    });
+    n.addEventListener("pointermove", e => {
+      if (!start) return;
+      if (!(e.buttons & 1)) { start = null; return; }
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (!moved && Math.hypot(dx, dy) < 5) return;
+      if (!moved) { moved = true; n.setPointerCapture(e.pointerId); }
+      const pct = (v, size) => Math.min(95, Math.max(5, v / size * 100));
+      n.style.setProperty(small.matches ? "--mx" : "--x", pct(start.l + dx, graph.clientWidth));
+      n.style.setProperty(small.matches ? "--my" : "--y", pct(start.t + dy, graph.clientHeight));
+      drawEdges();
+    });
+    n.addEventListener("pointerup", () => { start = null; });
+    n.addEventListener("click", e => { if (moved) { e.preventDefault(); moved = false; } });
+  });
+
+  // Tabs: show the whole section named in the URL hash, or home
+  const views = document.querySelectorAll("header.hero, section");
+  function openView() {
+    const id = location.hash.slice(1);
+    const target = id && document.getElementById(id);
+    const view = (target && target.closest("header.hero, section")) || document.getElementById("top");
+    views.forEach(v => v.classList.toggle("open", v === view));
+    view.querySelectorAll(".reveal").forEach(n => n.classList.add("in"));
+    document.querySelectorAll(".tabs a").forEach(a => {
+      if (a.hash === "#" + view.id) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    if (target && target !== view) target.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  addEventListener("hashchange", openView);
+  openView();
+</script>
+</body>
+</html>
